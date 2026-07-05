@@ -11,6 +11,7 @@ UI dependency.
 
 import os
 import logging
+import streamlit as st
 from typing import Optional
 
 from dotenv import load_dotenv
@@ -37,16 +38,14 @@ class ClassifierError(Exception):
 
 
 def _get_client() -> genai.Client:
-    """
-    Build and return a Gemini API client using the key stored in the
-    environment (loaded from .env). Never hardcode the key.
-    """
     api_key = os.getenv("GOOGLE_API_KEY")
+
     if not api_key:
-        raise ClassifierError(
-            "GOOGLE_API_KEY is not set. Copy .env.example to .env and add "
-            "your Google AI Studio API key."
-        )
+        api_key = st.secrets.get("GOOGLE_API_KEY")
+
+    if not api_key:
+        raise ClassifierError("GOOGLE_API_KEY is not configured.")
+
     return genai.Client(api_key=api_key)
 
 
