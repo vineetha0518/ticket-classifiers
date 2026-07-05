@@ -169,7 +169,7 @@ Then open the local URL Streamlit prints (typically
 
 ## 🖼️ Real-time URL
 
-> https://ticket-classifier-vineetha-v.streamlit.app/
+> https://ticket-classifiers-okkjguzpbxjalrofe9c3nj.streamlit.app/
 
 ---
 
